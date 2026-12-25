@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ai-delegation-kanban",
+  "version": "0.1.0",
+  "description": "Local candidate for scoped multi-AI task coordination."
+}

@@ -1,0 +1,30 @@
+# TIMESTAMP START 2026-12-24T17:58:16-05:00 | REVISION R000114
+name: Native verification
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.13"
+      - name: Validate package
+        run: python -B verify_package.py
+      - name: Run core fixtures
+        working-directory: core
+        run: python -B -m unittest discover -v
+# TIMESTAMP END 2026-12-24T17:58:16-05:00 | REVISION R000114
